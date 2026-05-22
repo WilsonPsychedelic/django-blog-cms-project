@@ -1,0 +1,110 @@
+{% extends 'base.html' %}
+
+{% block metatags %}
+<title>{{ object.title|default:"Blog Post" }} | GeeksForGeeks</title>
+<meta name="description" content="{{ object.metades }}" />
+<meta property="og:title" content="{{ object.title }}">
+<meta property="og:site_name" content="GeeksForGeeks">
+<meta property="og:url" content="{% if object.slug %}{% url 'post_detail' object.slug %}{% endif %}">
+<meta property="og:description" content="{{ object.metades }}">
+<meta property="og:type" content="article">
+{% endblock %}
+
+{% block content %}
+<style type="text/css">
+  .article-container {
+    background-color: #262626; /* Slightly lighter card layout contrast background */
+    border-radius: 12px;
+    padding: 2.5rem 2rem;
+    margin-top: 2rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  }
+
+  .article-title {
+    color: #ffffff;
+    font-size: calc(1.8rem + 1.5vw); /* Handles massive titles gracefully on narrow mobile viewports */
+    font-weight: 700;
+    line-height: 1.3;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+  }
+
+  .article-body {
+    color: #e0e0e0;
+    font-size: 19px;
+    line-height: 1.8;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+  }
+
+  .article-body p {
+    margin-bottom: 1.5rem;
+  }
+
+  /* Responsive styling to ensure structural image content does not skew dimensions */
+  .article-body img {
+    max-width: 100%;
+    height: auto !important;
+    border-radius: 8px;
+    margin: 1.5rem 0;
+  }
+</style>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org/",
+  "@type": "BlogPosting",
+  "headline": "{{ object.title|default:'Blog Post'|escapejs }}",
+  "description": "{{ object.metades|escapejs }}",
+  "author": {
+    "@type": "Person",
+    "name": "{{ object.author.first_name|escapejs }} {{ object.author.last_name|escapejs }}"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "GeeksForGeeks"
+  },
+  "datePublished": "{{ object.created_on|date:'c' }}",
+  "dateModified": "{{ object.created_on|date:'c' }}"
+}
+</script>
+
+<div class="container">
+  <div class="row justify-content-center">  
+    <div class="col-12 col-md-10 col-lg-8">
+      
+      <div class="article-container">
+        <h1 class="article-title mb-3">
+          {% block title %}{{ object.title|default:"Sample Post Title: Database Content is Empty" }}{% endblock title %}
+        </h1>
+        
+        <p class="text-muted mb-4">
+          {% if object.author %}
+            By <strong>{{ object.author.first_name }} {{ object.author.last_name }}</strong>
+          {% else %}
+            By <strong>Staff Writer</strong>
+          {% endif %}
+          <span class="mx-2">|</span> 
+          {{ object.created_on|default:"May 21, 2026" }}
+        </p>
+        
+        <hr style="border-top: 1px solid #444;" class="mb-4">
+
+        <div class="article-body">
+          {% if object.content %}
+            {{ object.content | safe }}
+          {% else %}
+            <p>You are seeing this temporary layout text because your database is currently empty! Add an article via your Django admin panel dashboard (`/admin`) to populate this page with authentic blog post content features.</p>
+          {% endif %}
+        </div>
+        
+        <div class="mt-5">
+          <a href="{% url 'posts' %}" class="btn btn-outline-success">← Back to Feed</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+{% endblock content %}

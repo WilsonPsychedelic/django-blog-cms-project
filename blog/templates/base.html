@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  {% block metatags %}{% endblock %}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" integrity="sha384-JcKb8q3iqJ61gNV9KGb8thSsNjpSL0n8PARn9HuZOnIxN0hoP+VmmDGMN5t9UJ0Z" crossorigin="anonymous">
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+    }
+    
+    body {
+      font-family: sans-serif;
+      font-size: 18px;
+      background-color: #1a1a1a; /* Dark background to match your screenshot theme */
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+    }
+
+    #nofooter {
+      flex: 1 0 auto;
+      width: 100%;
+    }
+
+    .darkbtn {
+      color: #66ff99; 
+    }
+
+    #foot {
+      flex-shrink: 0;
+      font-family: sans-serif;
+      background-color: #BDFFD3; 
+      color: #00308F;
+      width: 100%;
+      padding: 20px 0;
+    }
+
+    .card-group, .card, .card-footer, .card-body {
+      border: none;
+    }
+
+    /* Fix to prevent navbar links from turning invisible or dark */
+    .custom-nav-link {
+      color: #ffffff !important;
+      transition: color 0.2s ease;
+    }
+    .custom-nav-link:hover {
+      color: #66ff99 !important;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="nofooter">
+    
+    <nav class="navbar navbar-expand navbar-dark bg-dark shadow-sm" id="topnav">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center font-weight-bold text-white" href="{% url 'posts' %}">
+          <img src="/static/icons/logo.png" width="30" height="30" class="d-inline-block rounded align-top mr-2" alt="logo" loading="lazy" onerror="this.style.display='none'">
+          GeeksForGeeks
+        </a>
+        <div class="navbar-nav ml-auto">
+          <a class="nav-item nav-link custom-nav-link font-weight-bold" href="{% url 'posts' %}">Posts</a>
+        </div>
+      </div>
+    </nav>
+
+    {% block content %}
+    {% endblock content %}
+
+  </div>
+
+  <footer class="footer" id="foot">
+    <div class="container text-center">
+      <h5 class="font-weight-bold">Enjoy the Blog and Stay Updated</h5>
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-center mt-3">
+        <p class="mb-2 mb-md-0 font-weight-bold">Copyright © GeeksForGeeks</p>
+        <div class="nav justify-content-center" id="navfooter">
+          <a class="nav-link font-weight-bold" style="color: #00308F;" href="#">About</a>
+          <a class="nav-link font-weight-bold" style="color: #00308F;" href="#">Privacy</a>
+          <a class="nav-link font-weight-bold" style="color: #00308F;" href="#">Terms</a>
+          <a class="nav-link font-weight-bold" style="color: #00308F;" href="#">Feed</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
